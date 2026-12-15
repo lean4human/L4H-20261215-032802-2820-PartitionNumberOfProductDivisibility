@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=1 仍属量词范围。邻近的 4.9 和 4.13 各有自己明列的见证界，第 (ii) 款允许任意正整数见证。",
+      "clause": "independent-proposition",
+      "conclusion": "须成立的是 (m+n)∣p(mn)。README 的“Prove or disprove”允许证明该命题，也允许用一个正整数 m 对所有正整数 n 排除整除来否证。",
+      "definitions": "此款使用 4.11 题首共用的分拆数 p。Lean 以 sunPartitionNumber 给出同一计数函数，目标命题本身没有自由变量。",
+      "dependencies": "该闭命题使用 Mathlib 的自然数运算和已定义的分拆计数。证明或否证第 (ii) 款不以另一子问的真假为前提。",
+      "hypotheses": "所给 m 与所取 n 均须为正。第 (i) 款也自行量化两数，所以目标没有共用见证的假设。",
+      "nonvacuity": "取 m=1,n=4，有 p(4)=5=1+4，符合第 (ii) 款。第 (i) 款在同一对参数下得到 p(1)+p(4)=6，5 不整除 6，可见两款具体判定不同。",
+      "quantifiers": "原文第 (ii) 款从任意正整数 m 重新起句，并在其后选择正整数 n。Lean 目标以同样顺序封闭这两个变量。",
+      "scope_and_credit": "README 第 5 行和 Target 第 7–9 行对应孙智伟于 2014 年 10 月 2 日提出的 4.11(ii)。实际登记的主引文和中英题名均写明该子问编号。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=0 时蕴涵前提为假。m=1 是最小允许输入，且全称量词覆盖任意大的 m。",
+      "clause": "positive-input",
+      "conclusion": "只要 m≥1，就要找到一个满足后续算术谓词的正整数 n。",
+      "definitions": "原文的 m∈ℤ⁺ 与 Lean 的自然数 m 加严格不等式 0<m 指向同一数域。",
+      "dependencies": "使用 ℕ 的严格序与逻辑蕴涵，0<m 表达纸面上对正整数的限制。",
+      "hypotheses": "m 的唯一输入前提是严格正性，故任意奇偶的正整数均可取。",
+      "nonvacuity": "m=1 使前提 0<m 成立，n=4 满足该输入对应的命题，故正性限制仍留下实际要检查的实例。",
+      "quantifiers": "先对所有自然数 m 量化，再在 0<m 的前提下要求正整数见证。每个正整数都作为一个独立输入。",
+      "scope_and_credit": "README 第 5 行的全称短语、登记中文的“对每个正整数”与 Target 第 8 行的蕴涵前提对应。该范围来自孙智伟的原句。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 被 0<n 排除。n=1 是允许的候选。例如 m=4,n=1 时 4+1 整除 p(4)=5。",
+      "clause": "positive-witness",
+      "conclusion": "每个 m 须有至少一个正整数见证，且该见证满足整除结论。Lean 的合取同时要求这两个性质。",
+      "definitions": "正整数 n 由自然数类型和存在体内的 0<n 合取项共同表达。",
+      "dependencies": "使用自然数严格序、存在量词和合取。n 的绑定范围覆盖自然数加法与乘法的两个出现位置。",
+      "hypotheses": "n 的取值需满足 n≥1。原文没有最小性或上界条件，也允许 n=m。",
+      "nonvacuity": "附注选 n=14 对应 m=6，并给出 p(84) 可被 20 整除的算例。存在量词的见证域和算术条件在该例中均可满足。",
+      "quantifiers": "在 m 已给定且为正后才取 n。同一 n 同时出现在 0<n 和后续整除谓词中，允许随 m 变化。",
+      "scope_and_credit": "README 第 5 行与 Target 第 8 行都要求正见证。孙智伟在附注中给出的 14 是 m=6 的一个见证，实际登记 priorCredit 亦按这一输入归功。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 仅有 {1}。自然数辅助定义在 k=0 时可计空分拆，但 m,n 均为正使目标不会取这个值。",
+      "clause": "partition-count",
+      "conclusion": "把纸面的无序和送到按重数确定的多重集，反向按重数还原部件，二者互逆，所以类型基数等于纸面的 p(k)。",
+      "definitions": "Nat.Partition k 的元素是总和为 k 的正自然数部件多重集。相同重数给出同一个分拆，重数大于 1 表示部件重复。Fintype.card 计数这些对象。",
+      "dependencies": "使用 Mathlib 的 Nat.Partition 和相应 Fintype 实例，以及 Fintype.card。实现回执定位到固定 Mathlib 源码的第 50–59 行及 198–202 行，noncomputable 修饰的是计数定义的实现。https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Partition/Basic.lean#L50",
+      "hypotheses": "部件须严格为正且总和恰为 k。对于正 k，所有部件都在 1 到 k 内，每个部件 j 的重数至多 ⌊k/j⌋，故这样的多重集只有有限多个。",
+      "nonvacuity": "每个正 k 都有单部件分拆 {k}。k=4 的五个分拆为 4、3+1、2+2、2+1+1、1+1+1+1，其中重复部件保留，交换次序不增计。",
+      "quantifiers": "共用定义适用于每个正整数 k。Lean 辅助函数允许任意自然数指标，目标传入的 k=m*n 始终为正。",
+      "scope_and_credit": "README 第 13 行和 Target 第 4–5 行实现孙智伟在 4.11 题首给出的定义。登记中文同样保留正部件、允许重复及忽略次序。第 3 页用带下标的 p_k 表示第 k 个素数，该记号属于另一处陈述。https://arxiv.org/pdf/1309.1679v9#page=3 https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "因数为 1 时，指标为另一因数，仍保留在定义域内。零指标无法由两个合法因数产生。",
+      "clause": "product-argument",
+      "conclusion": "整除式右侧恰为乘积的一个分拆数 p(mn)，自然数乘法对这两个正数与纸面算术数值一致。",
+      "definitions": "纸面并置 mn 是普通乘法，Lean 的 m * n 整体作为 sunPartitionNumber 的参数。",
+      "dependencies": "使用自然数乘法及 sunPartitionNumber，两个参数由目标中的全称和存在量词绑定。",
+      "hypotheses": "m≥1 且 n≥1，故 m*n≥1。计算留在原文所定义的正整数指标域内。",
+      "nonvacuity": "附注的 m=6 与 n=14 给出指标 84。把 ≤84 的正部件依次按可重复的方式计入后得到 p(84)=26,543,660。",
+      "quantifiers": "对已给定的 m 和选出的同一 n，先求积，再对这个确定的指标取分拆数。",
+      "scope_and_credit": "README 第 5 行的 p(mn) 与 Target 第 9 行的函数应用对应。原文第 (ii) 款及孙智伟附注的第二个算例均把乘积作为指标。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "除数最小为 2，恰在 m=n=1 时取得。除数为 0 或 1 的情形均被两项正性条件排除。",
+      "clause": "sum-divisor",
+      "conclusion": "同一对 m,n 的和是用于检验乘积分拆数的除数。",
+      "definitions": "纸面的 m+n 和 Lean 的 (m + n) 都是对两个因数取普通和，且都放在整除符号左侧。",
+      "dependencies": "使用自然数加法和整除谓词的左参数，两个自然数加数已由外层量词确定。",
+      "hypotheses": "两个加数均至少为 1，所以除数至少为 2，且自然数加法嵌入整数后保持数值。",
+      "nonvacuity": "在孙智伟给出的 m=6,n=14 算例中，两因数之和为 20，且 20×1,327,183=26,543,660。",
+      "quantifiers": "每对由量词选定的 m,n 确定唯一的除数 m+n。",
+      "scope_and_credit": "README 第 5 行与 Target 第 9 行都保留了原句的除数 m+n。附注用模 6+14 的同余算式展示相同的除数。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=n=1 时左侧为 2，右侧为 1，整除失败。该候选的失败仍允许同一输入用 n=4 获得成功见证。",
+      "clause": "divisibility",
+      "conclusion": "Lean 要求被除数等于除数的自然数倍，把等式嵌入整数给出原文整除。原文整除给出的正整数商也见证 Lean 关系。",
+      "definitions": "对自然数 a,b，a∣b 表示存在自然数 q 使 b=a*q。纸面的整数整除可用整数商表示。a=m+n≥2，b=p(mn)≥1，成立时整数商为正，因此可转换为自然数见证。",
+      "dependencies": "使用自然数整除、加法、乘法和分拆计数。对正除数，零余数和存在整数商是同一整除条件，因此附注的同余记法可以直接核对。",
+      "hypotheses": "0<m 和 0<n 确定正的除数和正的分拆指标，单部件分拆保证被除数至少为 1。",
+      "nonvacuity": "原文例 m=6,n=14 的自然数商为 1,327,183。它使 Lean 整除等式成立，也给出附注中的模 20 余数为零。",
+      "quantifiers": "对每个正整数 m，存在一个正整数 n，使两因数的和整除乘积的分拆数。整除谓词隐含的商在这对 m,n 固定后取值。",
+      "scope_and_credit": "README 第 5 行、Target 第 9 行和登记中英公式的整除方向一致。实际登记将第 (ii) 款的提出和附注算例归给孙智伟，以 A248144 引用相关数据。https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c092b20a1338ca4b6ecad72160f0a9d4766357cda4646ef08683a27f5342ca0",
+  "repository": "lean4human/L4H-20261215-032802-2820-PartitionNumberOfProductDivisibility",
+  "reviewer_operation": "site-review-OIERj4sXiEJPg55xWYixCIIxFXpFjnz50f6OZiWEmD4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接从固定 paper.pdf 提取首页及第 17、18 页。PDF 的 SHA-256 为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 一致。首页作者、论文名、刊名、卷期、刊载页段、arXiv 版本及日期与登记引文一致。第 17 页共用定义、两款原文、附注及提出日期与 paper.txt、source-item.json 和实现回执相符。第 4 节题为“Conjectures involving Addition and Divisibility”。第 (i)、(ii) 款分别重新量化所有正整数 m，各自选取正整数 n。第 (ii) 款的被除数是 p(mn)，原文中没有跨两款绑定的见证。固定论文目录中题为循环互素排列且标记 proved 的档案定位到第 12 页猜想 3.9。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=12 https://arxiv.org/pdf/1309.1679v9#page=17\n\n实现回执识别 4.11(ii) 为独立闭命题，所列题源文件与 4.11-ii.publication.json 的 SHA-256 均已从本地重算。编号目录 sun-4.11-4.11-ii.publication.json 的 request.json 与实际登记在题名、题面、出处、定义、引文、标签、登记字段和 Lean 源码上相同。该请求的中英题名、题面、出处及定义在实际登记中逐字保留。归档 response.json 的 body.content、admin-followup.json 的 body.content 与 admin-current.json 的 content 相同，registered-context.json 的 body 也与 admin-current.json 相同。冻结 README 第 1、5、9、13 行中的题名、题面、出处、定义与实际登记的英文内容逐字相同。中文题面明确写出对每个正整数 m 存在正整数 n，并保留同一公式。中文定义明确给出正整数指标和正整数部件、部件允许重复且忽略次序。登记的 leanStatement 解码后与冻结 Target.lean 的 UTF-8 字节完全相同，含文件末尾换行。重算 SHA-256 为 6a3c05ad7251201d7e21022e533de095eadc8e168e9501cb24c49e8a45fe613c。永久题号为 L4H-20261215-032802-2820-PartitionNumberOfProductDivisibility，内部记录为 6b20b3c26b60a4682e2f2820，登记和发布修订号均为 1。coordinates.json、review-context.json 及 review-entry.original.json 的相应坐标相符，来源修订为 73f5d3a680333ebb00656fae4befb80203044924，来源审核状态为 awaiting_review。\n\n任取原文的正整数 m 并视为自然数，便有 0<m。原文给定的正整数见证 n 则满足 Lean 的 0<n。反向应用 Lean 的全称断言到同一 m，再由合取的第一项得到原文要求的正整数 n。因为两因数均为正，积 mn 落在纸面定义范围内。每个原文分拆由各正部件的重数唯一确定，反向可从多重集列出其部件得到同一无序分拆。根据实现回执所定位的 Mathlib 定义与有限实例，Fintype.card (Nat.Partition k) 因此等于 p(k)。指标 k 为正时，{k} 是一个分拆，每种部件重数也都由 k 有限界定。自然数算出的和与积嵌入整数后保持数值。若原文的整数整除成立，则 p(mn)=(m+n)q 的整数商 q 由 p(mn)≥1、m+n≥2 推出为正，可视为自然数。反向把自然数整除见证嵌入整数即可。故两种表述拥有相同的输入范围，并对每个输入判定同一组正整数见证。https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Partition/Basic.lean#L50\n\n实际登记将主引文标为 original-conjecture，提出者及作者均为 Zhi-Wei Sun，提出年为 2014，所引 arXiv 版本年份为 2020，刊载年份为 2019。主引文的中英定位均指向第 4 节第 17 页的 4.11(ii)。第二条引文的双语定位指向第 17 页附注内第 (ii) 款的算例。将部件按大小从 1 到 84 逐次纳入，设 C_j(t) 为总和 t 且部件至多 j 的分拆数，由零个 j 或至少一个 j 的分类得到 C_j(t)=C_{j−1}(t)+C_j(t−j)，其中 C_0(0)=1，C_0(t)=0（t>0），负指标计为零。以此复算 p(84)=26,543,660，除以 20 得 1,327,183 且余数为零，支持 priorCredit 将 m=6 的见证归给孙智伟。第三条引文 A248144 的作者及定位与第 17 页附注和第 18 页参考文献 [10] 一致。附注与数列两条引文均以普通背景引文保存。固定原文将该命题列为猜想，附注的单例只覆盖 m=6，所以登记的 research-paper、conjecture、open-question 分类与给定材料一致。分拆计数及整除分别对应组合数学、数论，subjects 与双语主题标签齐全。审核范围为固定材料的静态对照及附注算术复算。https://arxiv.org/pdf/1309.1679v9#page=17 https://arxiv.org/pdf/1309.1679v9#page=18 https://oeis.org/A248144",
+  "source_digest": "ee9d2b7ce40171350893bbc5004eb7d3e5a8b4436f1a161ed7533a12ebaaa7bb",
+  "target_id": "proposition"
+}

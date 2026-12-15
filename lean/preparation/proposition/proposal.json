@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove that for every positive integer $m$ there is a positive integer $n$ such that $(m+n)\\mid p(mn)$.",
+      "id": "independent-proposition",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧\n    (m + n) ∣ sunPartitionNumber (m * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $m$",
+      "id": "positive-input",
+      "lean_fragment": "∀ m : ℕ, 0 < m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there is a positive integer $n$",
+      "id": "positive-witness",
+      "lean_fragment": "∃ n : ℕ, 0 < n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p(k)$ be the number of partitions of the positive integer $k$ into positive integer parts, with order ignored and repetitions allowed.",
+      "id": "partition-count",
+      "lean_fragment": "noncomputable def sunPartitionNumber (k : ℕ) : ℕ :=\n  Fintype.card (Nat.Partition k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "p(mn)",
+      "id": "product-argument",
+      "lean_fragment": "sunPartitionNumber (m * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m+n",
+      "id": "sum-divisor",
+      "lean_fragment": "(m + n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$(m+n)\\mid p(mn)$",
+      "id": "divisibility",
+      "lean_fragment": "(m + n) ∣ sunPartitionNumber (m * n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-73f5d3a680333ebb00656fae4befb80203044924",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement expresses part (ii) as one closed proposition. For each positive input it asks for a positive witness and counts unordered partitions of the resulting product, allowing positive parts to repeat.",
+      "credit": "Zhi-Wei Sun posed Conjecture 4.11(ii) on 2 October 2014. His Remark 4.11 gives the witness 14 for input 6 and cites related sequence data.",
+      "motivation": "Sun asks whether every positive integer can be paired with a positive integer so that their sum divides the number of partitions of their product. The two operations use the same pair of factors.",
+      "statement": "Prove or disprove that for every positive integer $m$ there is a positive integer $n$ such that $(m+n)\\mid p(mn)$.",
+      "title": "Sun’s Conjecture 4.11(ii) on divisibility of the partition number of a product"
+    },
+    "zh": {
+      "contribution": "冻结目标将第 (ii) 款写成一个闭命题，每个正整数输入各自取正整数见证，并计数乘积的无序分拆。分拆的所有部件均为正整数，且允许重复。",
+      "credit": "孙智伟于 2014 年 10 月 2 日提出猜想 4.11(ii)，并在附注 4.11 中为输入 6 给出见证 14，附注还引述了相关数列数据。",
+      "motivation": "孙智伟问，给定任意正整数，能否选另一个正整数，使两数之和整除两数乘积的分拆数？",
+      "statement": "证明或否证下列断言。对每个正整数 $m$，存在正整数 $n$，使得 $(m+n)\\mid p(mn)$。",
+      "title": "两数乘积的分拆数的整除性（孙智伟猜想 4.11(ii)）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032802-2820-PartitionNumberOfProductDivisibility",
+  "review_scope": {
+    "boundary_cases": "m=0 不满足蕴涵的前提，n=0 不满足见证的合取条件。m=1 和 n=1 各自允许。m=n=1 时 p(1)=1，2 不整除 1。m=1,n=4 时 p(4)=5，5 整除 5。",
+    "correspondence": {
+      "conclusion": "每个正整数 m 都有至少一个正整数 n，使 m+n 整除 p(mn)。存在量词位于 m 的全称量词内，因而见证可以依赖 m。",
+      "correspondence": "README 第 5、13 行和登记中英题面保留了相同的量词、运算和分拆定义。Target 第 4–5 行以有限类型基数定义分拆数，第 7–9 行以 0<m 限制全称输入、以 0<n 限制存在见证，并令自然数和整除自然数积所对应的分拆数。",
+      "definitions": "对每个正整数 k，p(k) 计数所有部件为正整数、部件之和为 k 的有限多重集。多重集保留部件重数，置换顺序给出同一个分拆。m+n 是两因数的普通和，mn 是两因数的普通积。整除表示 p(mn) 是 m+n 的整数倍。",
+      "hypotheses": "任给正整数 m，所选 n 也必须为正整数。两个正性条件已经推出 mn≥1 与 m+n≥2。原文允许任意大小、奇偶及公因数，允许 m 与 n 相等。",
+      "reviewer": "site-review-OIERj4sXiEJPg55xWYixCIIxFXpFjnz50f6OZiWEmD4",
+      "scope": "冻结范围为 Conjecture 4.11(ii) 的完整命题及两款共用的分拆数定义。第 (i) 款独立量化 m 与 n，所用被除数为 p(m)+p(n)。Remark 4.11 的第 (ii) 款算例和 OEIS A248144 是背景引文。https://arxiv.org/pdf/1309.1679v9#page=17",
+      "source_statement": "孙智伟《Some new problems in additive combinatorics》第 4 节、arXiv:1309.1679v9 的 PDF 第 17 页及印刷第 17 页，Conjecture 4.11 标注提出日期为 2014-10-02。共用定义原句是“For k ∈ Z+ let p(k) be the number of partitions of k (i.e., unordered ways to write k as a sum of some positive integers with repetitions allowed).” 第 (ii) 款原句是“(ii) For any m ∈ Z+ , there is a positive integer n such that (m + n) | p(mn).” https://arxiv.org/pdf/1309.1679v9#page=17"
+    },
+    "dependencies": "Target 导入 Mathlib，使用 Nat.Partition、其 Fintype 实例、Fintype.card，以及自然数序、加法、乘法与整除。实现回执给出了 Mathlib 固定版本的分拆定义和有限实例位置。命题使用分拆定义，不含其他猜想作为前提。https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Combinatorics/Enumerative/Partition/Basic.lean#L50",
+    "domains": "m 与 n 都取全体严格正的自然数，对应原文的正整数。原文定义 p(k) 的指标 k 为正整数。Lean 辅助定义在 ℕ 上为总函数，目标只在 k=m*n>0 时取值。分拆数及整除见证均可取自然数。",
+    "nonvacuity": "正整数输入域含 1，正整数见证域也含 1。每个正整数 k 至少有单部件分拆 {k}。原文给出的 m=6,n=14 满足 6+14=20 且 p(84)=26,543,660=20×1,327,183。",
+    "preparer": "site-publication-73f5d3a680333ebb00656fae4befb80203044924",
+    "reviewer": "site-review-OIERj4sXiEJPg55xWYixCIIxFXpFjnz50f6OZiWEmD4",
+    "source_sha256": "ee9d2b7ce40171350893bbc5004eb7d3e5a8b4436f1a161ed7533a12ebaaa7bb",
+    "target_digest": "6a3c05ad7251201d7e21022e533de095eadc8e168e9501cb24c49e8a45fe613c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "arXiv v9, Section 4, p. 17, Conjecture 4.11(ii), posed 2 October 2014",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed the conjecture on 2 October 2014 and gave a witness for input 6 in Remark 4.11.",
+    "revision": "73f5d3a680333ebb00656fae4befb80203044924",
+    "sha256": "ee9d2b7ce40171350893bbc5004eb7d3e5a8b4436f1a161ed7533a12ebaaa7bb"
+  },
+  "source_digest": "ee9d2b7ce40171350893bbc5004eb7d3e5a8b4436f1a161ed7533a12ebaaa7bb",
+  "sources": {
+    "README.md": {
+      "sha256": "ee9d2b7ce40171350893bbc5004eb7d3e5a8b4436f1a161ed7533a12ebaaa7bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The number of unordered partitions into positive integer parts. -/\nnoncomputable def sunPartitionNumber (k : ℕ) : ℕ :=\n  Fintype.card (Nat.Partition k)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, 0 < n ∧\n    (m + n) ∣ sunPartitionNumber (m * n)\n",
+    "state": "preparing",
+    "target_digest": "6a3c05ad7251201d7e21022e533de095eadc8e168e9501cb24c49e8a45fe613c"
+  },
+  "target_id": "proposition"
+}
