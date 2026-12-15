@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032802-2820-PartitionNumberOfProductDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6a3c05ad7251201d7e21022e533de095eadc8e168e9501cb24c49e8a45fe613c",
+      "source": {
+        "revision": "73f5d3a680333ebb00656fae4befb80203044924",
+        "path": "README.md",
+        "sha256": "ee9d2b7ce40171350893bbc5004eb7d3e5a8b4436f1a161ed7533a12ebaaa7bb",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "arXiv v9, Section 4, p. 17, Conjecture 4.11(ii), posed 2 October 2014",
+        "prior_credit": "Zhi-Wei Sun posed the conjecture on 2 October 2014 and gave a witness for input 6 in Remark 4.11."
+      },
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that for every positive integer $m$ there is a positive integer $n$ such that $(m+n)\\mid p(mn)$.",
+          "title": "Sun’s Conjecture 4.11(ii) on divisibility of the partition number of a product",
+          "value": "The conjecture asks whether the partition number of a product can be made divisible by the sum of the two factors for every choice of the first factor."
+        },
+        "zh": {
+          "statement": "证明或否证下列断言。对每个正整数 $m$，存在正整数 $n$，使得 $(m+n)\\mid p(mn)$。",
+          "title": "两数乘积的分拆数的整除性（孙智伟猜想 4.11(ii)）",
+          "value": "该猜想询问给定任意正整数作为第一个因数时，能否使两数乘积的分拆数被这两个因数之和整除。"
+        }
+      }
+    }
+  }
 }
